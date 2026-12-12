@@ -21,7 +21,7 @@ EN={"Adaptativo":"Adaptive","Backstepping híbrido":"Backstepping hybrid","Basad
 ENP={"Manipulador":"Manipulator","Aéreo":"Aerial","Submarino/marino":"Marine/underwater","Móvil terrestre/patas":"Ground/legged",
 "Exoesqueleto/rehabilitación/médico":"Exo/medical","Robot genérico (EL/subactuado)":"Generic Euler–Lagrange","Espacial":"Space","Blando/continuo/pinza":"Soft/continuum"}
 C={"b":"#1f4e79","o":"#c55a11","g":"#548235","r":"#9e2a2b","k":"#404040","l":"#8faadc"}
-def save(fig,name): fig.savefig(os.path.join(OUT,name+".pdf"),bbox_inches="tight"); fig.savefig(os.path.join(OUT,name+".png"),dpi=300,bbox_inches="tight"); plt.close(fig)
+def save(fig,name): fig.savefig(os.path.join(OUT,name+".pdf"),bbox_inches="tight"); fig.savefig(os.path.join(OUT,name+".png"),dpi=600,bbox_inches="tight"); plt.close(fig)
 
 # F1 timeline
 ev=[(1967,"Variable-structure\nsystems (Emel'yanov)"),(1977,"Utkin: sliding modes\nin control (foundational)"),(1983,"Slotine–Sastry:\nrobot sliding surfaces"),
@@ -35,7 +35,7 @@ for i,(y,t) in enumerate(ev):
     ax.plot([y,y],[0,h],color=C["b"],lw=0.8); ax.plot(y,0,"o",color=C["o"],ms=4)
     ax.text(y+(0.8 if HA.get(i)=="left" else 0),h+0.08*s,(t if t[0].isdigit() else f"{y}\n{t}"),ha=HA.get(i,"center"),va="bottom" if s>0 else "top",fontsize=8.5)
 ax.set_ylim(-2.4,2.9); ax.set_xlim(1950,2034); ax.set_yticks([]); ax.spines["left"].set_visible(False)
-ax.set_xlabel("Year"); save(fig,"F1_timeline")
+ax.set_xlabel("Year"); save(fig,"Figure_02_timeline")
 
 # F2 yearly output + share by variant
 yrs=[str(y) for y in range(2016,2027)]; n=[A["por_anio"][y] for y in yrs]
@@ -48,7 +48,7 @@ rows=list(csv.reader(open(os.path.join(D8,"serie_anual_variante.csv"),encoding="
 tot=np.array(n,float); ser={r[0]:np.array([float(x) for x in r[1:12]]) for r in rows[1:]}
 for v,c in zip(sel,cols): a2.plot(range(2016,2027),100*ser[v]/tot,color=c,label=EN[v])
 a2.set_ylabel("Share of works (%)"); a2.set_title("(b) Share by variant",fontsize=10.4); a2.legend(fontsize=7.2,frameon=False,loc="center left",bbox_to_anchor=(1.0,0.5))
-fig.tight_layout(); save(fig,"F2_trends")
+fig.tight_layout(); save(fig,"Figure_04_trends")
 
 # F3 heatmap variant x platform
 rows=list(csv.reader(open(os.path.join(D8,"matriz_variante_plataforma_exp.csv"),encoding="utf-8-sig"))); hdr=rows[0]
@@ -63,7 +63,7 @@ for i in range(N.shape[0]):
 ax.set_xticks(range(8)); ax.set_xticklabels([f"{ENP[p]}\n(n={int(N[:,k].max())}max)".replace("max)",")") if False else ENP[p] for k,p in enumerate(plats)],rotation=30,ha="right")
 ax.set_yticks(range(len(var))); ax.set_yticklabels([EN[v] for v in var]); ax.spines[:].set_visible(False)
 cb=fig.colorbar(im,ax=ax,fraction=0.03); cb.set_label("Experimental/HIL validation (% of works, observed)")
-fig.tight_layout(); save(fig,"F3_heatmap")
+fig.tight_layout(); save(fig,"Figure_07_heatmap")
 
 # F4 guarantee by year (stacked, share)
 cats=["tiempo finito","tiempo fijo","prescrita/predefinida","asintótica/exponencial","no especificada"]
@@ -73,7 +73,7 @@ G=np.array([[A["garantia_anio"][y][c] for c in cats] for y in yrs],float); G=100
 fig,ax=plt.subplots(figsize=(5.2,2.8)); b=np.zeros(len(yrs))
 for k in range(5): ax.bar(yrs,G[:,k],bottom=b,color=colr[k],label=lab[k],width=0.8); b+=G[:,k]
 ax.set_ylabel("Works (%)"); ax.tick_params(axis="x",rotation=60); ax.legend(fontsize=7.8,frameon=False,loc="center left",bbox_to_anchor=(1,0.5))
-save(fig,"F4_guarantees")
+save(fig,"Figure_05_guarantees")
 
 # F5 emerging topics
 per=["2016–18","2019–21","2022–24","2025–26"]
@@ -83,7 +83,7 @@ l5=["Reinforcement learning","Deep/data-driven","Prescribed performance","Barrie
 fig,ax=plt.subplots(figsize=(5.2,2.9))
 for k,(s,l) in enumerate(zip(sel5,l5)):
     ax.plot(per,T[s],marker="o",ms=3,label=l,ls="--" if "Discrete" in l else "-",color=["#c00000","#ed7d31","#548235","#1f4e79","#7f6000","#7030a0","#404040"][k])
-ax.set_ylabel("Works mentioning topic (%)"); ax.legend(fontsize=7.8,frameon=False,loc="center left",bbox_to_anchor=(1,0.5)); save(fig,"F5_emerging")
+ax.set_ylabel("Works mentioning topic (%)"); ax.legend(fontsize=7.8,frameon=False,loc="center left",bbox_to_anchor=(1,0.5)); save(fig,"Figure_06_emerging")
 
 # F6 SLIDE schema
 fig,ax=plt.subplots(figsize=(7.2,3.6)); ax.axis("off"); ax.set_xlim(0,100); ax.set_ylim(0,50)
@@ -99,7 +99,7 @@ for i,(k,name,items,c) in enumerate(cols6):
         ax.add_patch(FancyBboxPatch((x,29.5-j*7.2),18,5.6,boxstyle="round,pad=0.2",fc="white",ec=c,lw=0.9))
         ax.text(x+9,32.3-j*7.2,it,ha="center",va="center",fontsize=7.3,linespacing=1.0)
 ax.text(50,-1.8,"Typical design: extended-state observer + adaptive NTSM, fixed time, event-triggered, underwater vehicle  →  S: terminal · L: {observer, adaptation} · I: event · D: fixed · E: marine",
-        ha="center",fontsize=7.6,style="italic"); save(fig,"F6_SLIDE")
+        ha="center",fontsize=7.6,style="italic"); save(fig,"Figure_03_SLIDE")
 
 # F7 forest plot
 ex=R["exp_multivariable"]; keys=sorted(ex,key=lambda k:ex[k]["OR"])
@@ -108,7 +108,7 @@ for i,k in enumerate(keys):
     o=ex[k]["OR"]; lo,hi=ex[k]["IC95"]; sig=(lo>1) or (hi<1)
     ax.plot([lo,hi],[i,i],color=C["r"] if hi<1 else (C["g"] if lo>1 else "#7f7f7f"),lw=1.6); ax.plot(o,i,"s",color=C["k"],ms=3.5)
 ax.axvline(1,color="k",lw=0.7,ls="--"); ax.set_yticks(range(len(keys))); ax.set_yticklabels([EN[k] for k in keys])
-ax.set_xlabel("Adjusted odds ratio for experimental/HIL validation (95% CI)"); ax.set_xlim(0.4,1.6); save(fig,"F7_forest")
+ax.set_xlabel("Adjusted odds ratio for experimental/HIL validation (95% CI)"); ax.set_xlim(0.4,1.6); save(fig,"Figure_08_forest")
 
 # PRISMA
 fl=list(csv.DictReader(open(glob.glob(os.path.join(D7,"TABLA_S2*"))[0],encoding="utf-8-sig"))); g=lambda s:[int(r["n"]) for r in fl if r["paso"].startswith(s)][0]
@@ -130,5 +130,5 @@ box(3,42,57,10.5,f"Records assessed for eligibility\n(n = {f(keep)})"); box(66,3
 box(3,22,57,14.5,f"Mapping corpus 2016–2026 (n = {f(mapc)})\nPre-2016 historical canon (n = {canonin})\nContext records, not primary evidence (n = {ctx};\nincludes {ctx32} reclassified at eligibility)"); arr(31.5,22,31.5,17.5)
 box(3,4,57,12.5,f"Citable synthesis corpus (n = {syn})\n(curated by variant × platform\ncell, reviews and canon)","#e2efda")
 assert ident-dup==uniq and keep-ex3==mapc+canonin+ctx and uniq-ex2==keep
-save(fig,"F0_PRISMA")
+save(fig,"Figure_01_PRISMA")
 print("ok",ident,dup,wos,sco,snow,canon,uniq,ex2,keep,ev3,ex3,ctx32,mapc,canonin,ctx,syn)

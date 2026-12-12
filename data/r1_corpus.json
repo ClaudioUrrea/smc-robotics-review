@@ -1,0 +1,487 @@
+{
+ "platform_table": [
+  {
+   "platform": "Manipulator",
+   "n_guarantee": 559,
+   "exp_guarantee": 191,
+   "rate_guarantee": 34.2,
+   "n_rest": 1122,
+   "exp_rest": 487,
+   "rate_rest": 43.4,
+   "diff_pp": -9.2,
+   "OR_year_adj": 0.63,
+   "lo": 0.51,
+   "hi": 0.78,
+   "OR_exact": 0.68,
+   "exact_lo": 0.54,
+   "exact_hi": 0.84
+  },
+  {
+   "platform": "Aerial",
+   "n_guarantee": 504,
+   "exp_guarantee": 163,
+   "rate_guarantee": 32.3,
+   "n_rest": 981,
+   "exp_rest": 342,
+   "rate_rest": 34.9,
+   "diff_pp": -2.5,
+   "OR_year_adj": 0.89,
+   "lo": 0.71,
+   "hi": 1.13,
+   "OR_exact": 0.89,
+   "exact_lo": 0.71,
+   "exact_hi": 1.13
+  },
+  {
+   "platform": "Underwater/marine",
+   "n_guarantee": 431,
+   "exp_guarantee": 80,
+   "rate_guarantee": 18.6,
+   "n_rest": 674,
+   "exp_rest": 211,
+   "rate_rest": 31.3,
+   "diff_pp": -12.7,
+   "OR_year_adj": 0.46,
+   "lo": 0.34,
+   "hi": 0.61,
+   "OR_exact": 0.5,
+   "exact_lo": 0.37,
+   "exact_hi": 0.68
+  },
+  {
+   "platform": "Ground mobile/legged",
+   "n_guarantee": 189,
+   "exp_guarantee": 79,
+   "rate_guarantee": 41.8,
+   "n_rest": 527,
+   "exp_rest": 227,
+   "rate_rest": 43.1,
+   "diff_pp": -1.3,
+   "OR_year_adj": 0.94,
+   "lo": 0.67,
+   "hi": 1.32,
+   "OR_exact": 0.95,
+   "exact_lo": 0.67,
+   "exact_hi": 1.35
+  },
+  {
+   "platform": "Exoskeleton/rehabilitation/medical",
+   "n_guarantee": 89,
+   "exp_guarantee": 39,
+   "rate_guarantee": 43.8,
+   "n_rest": 326,
+   "exp_rest": 198,
+   "rate_rest": 60.7,
+   "diff_pp": -16.9,
+   "OR_year_adj": 0.51,
+   "lo": 0.32,
+   "hi": 0.83,
+   "OR_exact": 0.51,
+   "exact_lo": 0.3,
+   "exact_hi": 0.83
+  },
+  {
+   "platform": "Generic robot (Euler-Lagrange/underactuated)",
+   "n_guarantee": 104,
+   "exp_guarantee": 45,
+   "rate_guarantee": 43.3,
+   "n_rest": 226,
+   "exp_rest": 119,
+   "rate_rest": 52.7,
+   "diff_pp": -9.4,
+   "OR_year_adj": 0.58,
+   "lo": 0.36,
+   "hi": 0.95,
+   "OR_exact": 0.69,
+   "exact_lo": 0.42,
+   "exact_hi": 1.12
+  },
+  {
+   "platform": "Space",
+   "n_guarantee": 44,
+   "exp_guarantee": 3,
+   "rate_guarantee": 6.8,
+   "n_rest": 85,
+   "exp_rest": 14,
+   "rate_rest": 16.5,
+   "diff_pp": -9.7,
+   "OR_year_adj": 0.39,
+   "lo": 0.1,
+   "hi": 1.5,
+   "OR_exact": 0.37,
+   "exact_lo": 0.07,
+   "exact_hi": 1.45
+  },
+  {
+   "platform": "Soft/continuum/gripper",
+   "n_guarantee": 6,
+   "exp_guarantee": 4,
+   "rate_guarantee": 66.7,
+   "n_rest": 64,
+   "exp_rest": 49,
+   "rate_rest": 76.6,
+   "diff_pp": -9.9,
+   "OR_year_adj": 0.62,
+   "lo": 0.1,
+   "hi": 3.72,
+   "OR_exact": 0.62,
+   "exact_lo": 0.08,
+   "exact_hi": 7.45
+  }
+ ],
+ "mantel_haenszel_OR": 0.704,
+ "woolf_Q": {
+  "Q": 15.23,
+  "df": 7,
+  "p": 0.0331,
+  "I2": 54.0
+ },
+ "common_OR_platform_year": [
+  0.68,
+  0.6,
+  0.76
+ ],
+ "interaction_LR": {
+  "chi2": 16.79,
+  "df": 7,
+  "p": 0.0188
+ },
+ "leave_one_platform_out": {
+  "Manipulator": [
+   0.7,
+   0.61,
+   0.81
+  ],
+  "Aerial": [
+   0.61,
+   0.53,
+   0.71
+  ],
+  "Underwater/marine": [
+   0.73,
+   0.64,
+   0.83
+  ],
+  "Ground mobile/legged": [
+   0.65,
+   0.57,
+   0.74
+  ],
+  "Exoskeleton/rehabilitation/medical": [
+   0.69,
+   0.61,
+   0.78
+  ],
+  "Generic robot (Euler-Lagrange/underactuated)": [
+   0.68,
+   0.6,
+   0.77
+  ],
+  "Space": [
+   0.68,
+   0.61,
+   0.77
+  ],
+  "Soft/continuum/gripper": [
+   0.68,
+   0.6,
+   0.76
+  ]
+ },
+ "random_effects": {
+  "OR": 0.69,
+  "lo": 0.56,
+  "hi": 0.84,
+  "tau2": 0.038,
+  "pred_lo": 0.4,
+  "pred_hi": 1.17
+ },
+ "calibration": {
+  "p_obs": 0.3795,
+  "sample1": {
+   "confirmed": 13,
+   "coded_positive": 15,
+   "PPV": 0.867,
+   "PPV_CI": [
+    0.62,
+    0.96
+   ],
+   "false_negatives": 0,
+   "coded_negative_classifiable": 14
+  },
+  "sample2": {
+   "confirmed": 10,
+   "coded_positive": 15,
+   "false_negatives": 1,
+   "coded_negative": 35
+  },
+  "n_in_final_corpus": 74,
+  "by_group": {
+   "guarantee": {
+    "TP": 8,
+    "n_pos": 12,
+    "PPV": 0.667,
+    "PPV_CI": [
+     0.39,
+     0.86
+    ],
+    "FN": 1,
+    "n_neg": 30,
+    "FOR": 0.033,
+    "FOR_CI": [
+     0.006,
+     0.167
+    ],
+    "FOR_upper": 0.167
+   },
+   "rest": {
+    "TP": 11,
+    "n_pos": 14,
+    "PPV": 0.786,
+    "PPV_CI": [
+     0.52,
+     0.92
+    ],
+    "FN": 0,
+    "n_neg": 18,
+    "FOR": 0.0,
+    "FOR_CI": [
+     0.0,
+     0.176
+    ],
+    "FOR_upper": 0.176
+   }
+  },
+  "fisher_p_PPV": 0.67,
+  "PPV_weighted": 0.754,
+  "corrected_prevalence_point": 0.294,
+  "ratio_obs_over_corrected": 1.29,
+  "corrected_prevalence_mc": [
+   0.302,
+   0.226,
+   0.369
+  ],
+  "ratio_mc": [
+   1.256,
+   1.031,
+   1.679
+  ],
+  "corrected_rate_guarantee": 0.232,
+  "corrected_rate_rest": 0.323,
+  "corrected_OR_point": 0.63,
+  "corrected_OR_mc": [
+   0.629,
+   0.305,
+   1.258
+  ],
+  "prob_corrected_OR_below_1": 0.911,
+  "corrected_OR_mc_no_FOR": [
+   0.558,
+   0.275,
+   1.062
+  ]
+ },
+ "tipping": {
+  "rate_guarantee": 0.3136,
+  "rate_rest": 0.4112,
+  "FN_excess_needed_equal_PPV": 0.107,
+  "FN_excess_needed_group_PPV": 0.166,
+  "FOR_guarantee": 0.033,
+  "FOR_CI_guarantee": [
+   0.006,
+   0.167
+  ],
+  "FOR_upper_guarantee": 0.167,
+  "n_neg_guarantee": 30
+ },
+ "fulltext_implementation": {
+  "n_confirmed": 11,
+  "control_period_or_rate_stated": 3,
+  "stated_CI": [
+   10,
+   57
+  ],
+  "discretization_of_law_stated": 0
+ },
+ "agreement_after_recoding": {
+  "n_common": 42,
+  "Finite/fixed/predefined time": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "kappa_CI": [
+    1.0,
+    1.0
+   ],
+   "both": 13,
+   "author_only": 0,
+   "rule_only": 0,
+   "neither": 29,
+   "kappa_before": 0.617
+  },
+  "Integral (ISM)": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "kappa_CI": [
+    1.0,
+    1.0
+   ],
+   "both": 7,
+   "author_only": 0,
+   "rule_only": 0,
+   "neither": 35,
+   "kappa_before": 0.556
+  },
+  "explicit_claim_vs_author": {
+   "agreement": 0.976,
+   "kappa": 0.943,
+   "kappa_CI": [
+    0.81,
+    1.0
+   ],
+   "agreement_CI": [
+    87.7,
+    99.6
+   ],
+   "both": 12,
+   "author_only": 1,
+   "rule_only": 0,
+   "neither": 29,
+   "sensitivity": 0.923,
+   "specificity": 1.0
+  },
+  "label_vs_explicit_corpus": {
+   "both": 1917,
+   "label_only": 9,
+   "explicit_only": 6,
+   "neither": 3999
+  },
+  "experimental_final": {
+   "agreement": 0.952,
+   "kappa": 0.877
+  }
+ },
+ "agreement_fresh_sample": {
+  "time_guarantee_label": {
+   "n": 60,
+   "agree": 59,
+   "kappa": 0.967,
+   "kappa_CI": [
+    0.9,
+    1.0
+   ],
+   "both": 29,
+   "author_only": 0,
+   "rule_only": 1,
+   "neither": 30,
+   "labeled": 30,
+   "unlabeled": 30,
+   "label_share_corpus": 0.3247,
+   "sensitivity_weighted": 1.0,
+   "specificity_weighted": 0.98
+  },
+  "explicit_claim": {
+   "n": 60,
+   "agree": 59,
+   "kappa": 0.967,
+   "kappa_CI": [
+    0.9,
+    1.0
+   ],
+   "both": 29,
+   "author_only": 0,
+   "rule_only": 1,
+   "neither": 30
+  },
+  "integral_label": {
+   "n": 60,
+   "agree": 59,
+   "kappa": 0.946,
+   "kappa_CI": [
+    0.81,
+    1.0
+   ],
+   "both": 11,
+   "author_only": 1,
+   "rule_only": 0,
+   "neither": 48
+  }
+ },
+ "crude_OR": 0.654,
+ "misclassification_grid": [
+  {
+   "Se": 1.0,
+   "Sp": 1.0,
+   "OR": 0.654
+  },
+  {
+   "Se": 1.0,
+   "Sp": 0.98,
+   "OR": 0.641
+  },
+  {
+   "Se": 1.0,
+   "Sp": 0.95,
+   "OR": 0.618
+  },
+  {
+   "Se": 0.95,
+   "Sp": 1.0,
+   "OR": 0.647
+  },
+  {
+   "Se": 0.95,
+   "Sp": 0.98,
+   "OR": 0.634
+  },
+  {
+   "Se": 0.95,
+   "Sp": 0.95,
+   "OR": 0.612
+  },
+  {
+   "Se": 0.9,
+   "Sp": 1.0,
+   "OR": 0.639
+  },
+  {
+   "Se": 0.9,
+   "Sp": 0.98,
+   "OR": 0.627
+  },
+  {
+   "Se": 0.9,
+   "Sp": 0.95,
+   "OR": 0.604
+  },
+  {
+   "Se": 0.85,
+   "Sp": 1.0,
+   "OR": 0.63
+  },
+  {
+   "Se": 0.85,
+   "Sp": 0.98,
+   "OR": 0.618
+  },
+  {
+   "Se": 0.85,
+   "Sp": 0.95,
+   "OR": 0.596
+  },
+  {
+   "Se": 0.8,
+   "Sp": 1.0,
+   "OR": 0.619
+  },
+  {
+   "Se": 0.8,
+   "Sp": 0.98,
+   "OR": 0.607
+  },
+  {
+   "Se": 0.8,
+   "Sp": 0.95,
+   "OR": 0.585
+  }
+ ]
+}

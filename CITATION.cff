@@ -10,7 +10,7 @@ authors:
     post-code: "9170020"
     country: "CL"
     orcid: "https://orcid.org/0000-0001-7197-8928"
-version: "1.0"
+version: "1.1"
 license: MIT
 doi: 10.6084/m9.figshare.34989193
 repository-code: "https://github.com/ClaudioUrrea/smc-robotics-review"

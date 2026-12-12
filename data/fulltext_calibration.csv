@@ -1,0 +1,81 @@
+sample,n,stratum,id,doi,group,coded,full_text,evidence,control_period_or_rate_stated,sampling_note,discretization_of_law_stated,file
+1,1,,R2-02072,10.3390/pr9111951,no time guarantee,positive,EXP,read by the author,,,,
+1,2,,R2-03866,10.3390/robotics14040051,no time guarantee,positive,EXP,read by the author,,,,
+1,3,,R2-05281,10.3390/mi13030409,time guarantee,positive,EXP,read by the author,,,,
+1,4,,R2-05445,10.3390/electronics11244184,not in the final corpus,positive,EXP,read by the author,,,,
+1,5,,R2-06991,10.3390/act15050271,no time guarantee,positive,EXP,read by the author,,,,
+1,6,,R2-01931,10.3390/jmse10060795,no time guarantee,positive,EXP,read by the author,,,,
+1,7,,R2-02974,10.3390/s25072113,no time guarantee,positive,EXP,read by the author,,,,
+1,8,,R2-06499,10.3390/electronics15143095,no time guarantee,positive,SIM,read by the author,,,,
+1,9,,R2-06726,10.3390/machines14010024,not in the final corpus,positive,EXP,read by the author,,,,
+1,10,,R2-05913,10.3390/technologies14040195,no time guarantee,positive,EXP,read by the author,,,,
+1,11,,R2-04592,10.3390/machines13080695,no time guarantee,positive,EXP,read by the author,,,,
+1,12,,R2-06259,10.3390/act9040103,not in the final corpus,positive,EXP,read by the author,,,,
+1,13,,R2-05802,10.3390/axioms12090883,time guarantee,positive,SIM,read by the author,,,,
+1,14,,R2-05212,10.3390/s25051616,no time guarantee,positive,EXP,read by the author,,,,
+1,15,,R2-06427,10.3390/electronics15112458,not in the final corpus,positive,EXP,read by the author,,,,
+1,16,,R2-05852,10.3390/act14020057,time guarantee,negative,SIM,read by the author,,,,
+1,17,,R2-03635,10.3390/math13162631,not in the final corpus,negative,SIM,read by the author,,,,
+1,18,,R2-00262,10.3390/s21030747,no time guarantee,negative,SIM,read by the author,,,,
+1,19,,R2-01962,10.3390/s21227454,time guarantee,negative,SIM,read by the author,,,,
+1,20,,R2-02332,10.3390/drones7020088,no time guarantee,negative,SIM,read by the author,,,,
+1,21,,R2-04128,10.3390/robotics13090126,no time guarantee,negative,SIM,read by the author,,,,
+1,22,,R2-02187,10.3390/drones6120379,no time guarantee,negative,SIM,read by the author,,,,
+1,23,,R2-05924,10.3390/act15030138,no time guarantee,negative,SIM,read by the author,,,,
+1,24,,R2-00756,10.3390/act12010031,not in the final corpus,negative,not classifiable (review),read by the author,,,,
+1,25,,R2-06384,10.3390/electronics15184184,time guarantee,negative,SIM,read by the author,,,,
+1,26,,R2-04376,10.3390/jmse12010105,no time guarantee,negative,SIM,read by the author,,,,
+1,27,,R2-03299,10.3390/app13084899,time guarantee,negative,SIM,read by the author,,,,
+1,28,,R2-05341,10.3390/jmse13050960,no time guarantee,negative,SIM,read by the author,,,,
+1,29,,R2-03715,10.3390/math9070769,no time guarantee,negative,SIM,read by the author,,,,
+1,30,,R2-04777,10.3390/fractalfract8100579,time guarantee,negative,SIM,read by the author,,,,
+2,1,A,R2-04001,10.3390/drones9040276,time guarantee,negative,SIM,simulation results only,,,,A01_R2-04001_drones-09-00276.pdf
+2,2,A,R2-04267,10.3390/app13137914,time guarantee,negative,EXP,experiment results with a quadrotor reported in one figure; platform and sensors not described,no,control period of 2 ms stated for the simulations; not stated for the experiment,no,A02_R2-04267_applsci-13-07914.pdf
+2,3,A,R2-04150,10.3390/math11122704,time guarantee,negative,SIM,simulation results only,,,,A03_R2-04150_mathematics-11-02704.pdf
+2,4,A,R2-02029,10.3390/jmse10020252,time guarantee,negative,SIM,a prototype vehicle is described; results are numerical simulations,,,,A04_R2-02029_jmse-10-00252.pdf
+2,5,A,R2-02785,10.3390/drones9080576,time guarantee,negative,SIM,simulation results only,,,,A05_R2-02785_drones-09-00576.pdf
+2,6,A,R2-06224,10.3390/pr12091787,time guarantee,negative,SIM,simulation results only,,,,A06_R2-06224_processes-12-01787.pdf
+2,7,A,R2-06913,10.3390/app16104848,time guarantee,negative,SIM,hardware-in-the-loop and flight tests named as future work,,,,A07_R2-06913_applsci-16-04848.pdf
+2,8,A,R2-00842,10.3390/e24121838,time guarantee,negative,SIM,simulation results only,,,,A08_R2-00842_entropy-24-01838.pdf
+2,9,A,R2-01844,10.3390/jmse10091246,time guarantee,negative,SIM,simulation results only,,,,A09_R2-01844_jmse-10-01246.pdf
+2,10,A,R2-02476,10.3390/math13010119,time guarantee,negative,SIM,simulation results only,,,,A10_R2-02476_mathematics-13-00119.pdf
+2,11,A,R2-05077,10.3390/electronics12173556,time guarantee,negative,SIM,simulation results only,,,,A11_R2-05077_electronics-12-03556.pdf
+2,12,A,R2-06137,10.3390/fractalfract10060410,time guarantee,negative,SIM,hardware realization named as future work,,,,A12_R2-06137_fractalfract-10-00410.pdf
+2,13,A,R2-03567,10.3390/app13148026,time guarantee,negative,SIM,prototype named as future work,,,,A13_R2-03567_applsci-13-08026.pdf
+2,14,A,R2-06401,10.3390/aerospace13060509,time guarantee,negative,SIM,simulation results only,,,,A14_R2-06401_aerospace-13-00509.pdf
+2,15,A,R2-05249,10.3390/machines11090899,time guarantee,negative,SIM,simulation results only,,,,A15_R2-05249_machines-11-00899.pdf
+2,16,A,R2-04165,10.3390/act11090258,time guarantee,negative,SIM,simulation results only,,,,A16_R2-04165_actuators-11-00258.pdf
+2,17,A,R2-07037,10.3390/jmse14201875,time guarantee,negative,SIM,states that no hardware claim is made,,,,A17_R2-07037_jmse-14-01875.pdf
+2,18,A,R2-05827,10.3390/jmse10081034,time guarantee,negative,SIM,simulation results only; a scale-model test identified the model matrices and did not test the controller,,,,A18_R2-05827_jmse-10-01034.pdf
+2,19,A,R2-06233,10.3390/math12193100,time guarantee,negative,SIM,simulation results only,,,,A19_R2-06233_mathematics-12-03100.pdf
+2,20,A,R2-06463,10.3390/jmse14161476,time guarantee,negative,SIM,hardware-in-the-loop tests named as future work,,,,A20_R2-06463_jmse-14-01476.pdf
+2,21,A,R2-04551,10.3390/jmse11112191,time guarantee,negative,SIM,tank experiments named as future work,,,,A21_R2-04551_jmse-11-02191.pdf
+2,22,A,R2-02480,10.3390/math12172657,time guarantee,negative,SIM,simulation results only,,,,A22_R2-02480_mathematics-12-02657.pdf
+2,23,A,R2-05766,10.3390/app132312684,time guarantee,negative,SIM,simulation results only,,,,A23_R2-05766_applsci-13-12684.pdf
+2,24,A,R2-02865,10.3390/jmse10121845,time guarantee,negative,SIM,simulation results only,,,,A24_R2-02865_jmse-10-01845.pdf
+2,25,A,R2-02734,10.3390/robotics12060161,time guarantee,negative,SIM,simulation results only,,,,A25_R2-02734_robotics-12-00161.pdf
+2,26,B,R2-02152,10.3390/app9194010,no time guarantee,negative,SIM,states that the method was not verified experimentally,,,,B26_R2-02152_applsci-09-04010.pdf
+2,27,B,R2-02146,10.3390/math10081346,no time guarantee,negative,SIM,simulation results only,,,,B27_R2-02146_mathematics-10-01346.pdf
+2,28,B,R2-03112,10.3390/jmse13010132,no time guarantee,negative,SIM,simulation results only,,,,B28_R2-03112_jmse-13-00132.pdf
+2,29,B,R2-01623,10.3390/drones6090261,no time guarantee,negative,SIM,software-in-the-loop with a flight-stack simulator; no hardware,,,,B29_R2-01623_drones-06-00261.pdf
+2,30,B,R2-04898,10.3390/s26010297,no time guarantee,negative,SIM,experimental platform named as future work,,,,B30_R2-04898_sensors-26-00297.pdf
+2,31,B,R2-05350,10.3390/drones9040271,no time guarantee,negative,SIM,simulation results only,,,,B31_R2-05350_drones-09-00271.pdf
+2,32,B,R2-02539,10.3390/drones8090514,no time guarantee,negative,SIM,simulation results only,,,,B32_R2-02539_drones-08-00514.pdf
+2,33,B,R2-02601,10.3390/act13120529,no time guarantee,negative,SIM,experimental validation named as future work,,,,B33_R2-02601_actuators-13-00529.pdf
+2,34,B,R2-03712,10.3390/app12157453,no time guarantee,negative,SIM,experiments named as future work,,,,B34_R2-03712_applsci-12-07453.pdf
+2,35,B,R2-00371,10.3390/app9061240,no time guarantee,negative,SIM,simulation results only,,,,B35_R2-00371_applsci-09-01240.pdf
+2,36,C,R2-01736,10.3390/app10092998,time guarantee,positive,EXP,3-DOF robot manipulator with real-time controller,yes,control frequency 500 Hz,no,C36_R2-01736_applsci-10-02998.pdf
+2,37,C,R2-00475,10.3390/drones6120428,time guarantee,positive,EXP,flexible-joint robot test bench,no,,no,C37_R2-00475_drones-06-00428.pdf
+2,38,C,R2-07216,10.3390/jmse13102012,time guarantee,positive,HIL,controller on an embedded computer in the loop with a simulated vessel,no,,no,C38_R2-07216_jmse-13-02012.pdf
+2,39,C,R2-03371,10.3390/machines12010032,time guarantee,positive,EXP,quadcopter formation with motion capture,no,,no,C39_R2-03371_machines-12-00032.pdf
+2,40,C,R2-01996,10.3390/electronics7120357,time guarantee,positive,EXP,self-assembled quadrotor with onboard ARM processor,no,computation time below 1 ms stated; loop rate not stated,no,C40_R2-01996_electronics-07-00357.pdf
+2,41,C,R2-02612,10.3390/math10030339,time guarantee,positive,SIM,abstract announces experiment and simulation results; the paper contains a simulation example only,,,,C41_R2-02612_mathematics-10-00339.pdf
+2,42,C,R2-04116,10.3390/jmse13061038,time guarantee,positive,SIM,'simulation experiments' only,,,,C42_R2-04116_jmse-13-01038.pdf
+2,43,C,R2-04235,10.3390/jmse13071252,time guarantee,positive,SIM,numerical simulations only,,,,C43_R2-04235_jmse-13-01252.pdf
+2,44,C,R2-06046,10.3390/biomimetics9120780,time guarantee,positive,EXP,linear-motor platform,yes,execution cycle and sampling period 1 ms,no,C44_R2-06046_biomimetics-09-00780.pdf
+2,45,C,R2-06956,10.3390/sym18040678,time guarantee,positive,EXP,motor test platform with DSP,no,PWM switching frequency 10 kHz; controller sampling not stated,no,C45_R2-06956_symmetry-18-00678.pdf
+2,46,D,R2-05720,10.3390/fractalfract9110682,no time guarantee,positive,HIL,FPGA board in the loop with a simulated UAV,no,,no,D46_R2-05720_fractalfract-09-00682.pdf
+2,47,D,R2-04364,10.3390/app15116053,no time guarantee,positive,EXP,lower-limb exoskeleton prototype,no,motion capture at 100 Hz; controller sampling not stated,no,D47_R2-04364_applsci-15-06053.pdf
+2,48,D,R2-04409,10.3390/act11050119,no time guarantee,positive,SIM,a prototype is shown; all results are simulations,,,,D48_R2-04409_actuators-11-00119.pdf
+2,49,D,R2-05274,10.3390/s22103663,no time guarantee,positive,SIM,simulation ('virtual experiment'); no hardware results,,,,D49_R2-05274_sensors-22-03663.pdf
+2,50,D,R2-06556,10.3390/act15060290,no time guarantee,positive,EXP,soft pneumatic joint with real-time controller,yes,control updated at 100 Hz (10 ms loop period),no,D50_R2-06556_actuators-15-00290.pdf

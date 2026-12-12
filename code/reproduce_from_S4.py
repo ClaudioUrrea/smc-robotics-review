@@ -6,7 +6,8 @@ With the manuscript, every printed value is also searched for in the text and th
 
 Indicators that come from keyword searches of abstracts (Figure 6, the 1.8% discretization indicator, the 45 chattering
 measures, the computational-cost, overestimation and noise mentions) need the abstracts, which cannot be redistributed;
-the records can be retrieved with the identifiers and DOIs of Table S4.
+the records can be retrieved with the identifiers and DOIs of Table S4. The class-specific odds ratios, the calibration
+and the sensitivity analyses added in the revision are in code/r1/r1_corpus.py; code/r1/r1_verify.py checks them in the text.
 Dependencies: numpy, pandas (logistic regression implemented by iteratively reweighted least squares)."""
 import sys, re, numpy as np, pandas as pd
 
@@ -66,9 +67,9 @@ show("Validation gap within platforms (pp, min-max)", (min(diffs.values()), max(
 for lab, needle in [("Manipulator", "1681 manipulator works"), ("Aerial", "1485 aerial"), ("Underwater/marine", "1105 marine"), ("Space", "129 space")]:
     show(f"Platform count: {lab}", int((m.platform == lab).sum()), needle)
 show("Tracking / formation / force (%)", (pct(100*(m.control_task=="tracking").mean()), pct(100*(m.control_task=="formation").mean()), round(100*(m.control_task=="force/contact").mean(), 1)), "Tracking is the declared control task in 67\\% of works, formation in 11\\%, force or contact in 4.5\\%")
-show("Abstracts without chattering mention (%)", pct(100*(m.chattering_treatment=="not reported in abstract").mean()), "Fifty-four percent")
+show("Records with neither the word chattering nor a remedy (%)", pct(100*(m.chattering_treatment=="not reported in abstract").mean()), "and 54\\% do neither")
 ct = m.chattering_treatment.fillna("")
-show("Chattering techniques (HOSM, observer, adaptive, boundary layer)", tuple(int(ct.str.contains(k).sum()) for k in ["higher order", "observer compensation", "adaptive gain", "boundary layer"]), "higher-order sliding modes (922 works), observer compensation (660), adaptive gain (544), and boundary layer (362)")
+show("Chattering techniques (HOSM, observer, adaptive, boundary layer)", tuple(int(ct.str.contains(k).sum()) for k in ["higher order", "observer compensation", "adaptive gain", "boundary layer"]), "remedy (922 works), followed by observer compensation (660), adaptive gain (544), and the boundary layer (362)")
 show("Works mentioning code", int((m.code_availability == "yes (mentioned)").sum()), "Ten of the 5931")
 show("HIL 2016-18 / 2025-26 (%)", (round(100*HIL[P1].mean(), 1), round(100*HIL[(yr >= 2025)].mean(), 1)), "0.4\\% (2016--2018) to 2.5\\% (2025--2026) of the works")
 A, B = has("Terminal (TSM/NTSM/FTSM)"), FT
