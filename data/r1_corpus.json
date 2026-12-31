@@ -33,7 +33,7 @@
    "exact_hi": 1.13
   },
   {
-   "platform": "Underwater/marine",
+   "platform": "Marine or underwater",
    "n_guarantee": 431,
    "exp_guarantee": 80,
    "rate_guarantee": 18.6,
@@ -49,7 +49,7 @@
    "exact_hi": 0.68
   },
   {
-   "platform": "Ground mobile/legged",
+   "platform": "Ground or legged",
    "n_guarantee": 189,
    "exp_guarantee": 79,
    "rate_guarantee": 41.8,
@@ -65,7 +65,7 @@
    "exact_hi": 1.35
   },
   {
-   "platform": "Exoskeleton/rehabilitation/medical",
+   "platform": "Exoskeleton or medical",
    "n_guarantee": 89,
    "exp_guarantee": 39,
    "rate_guarantee": 43.8,
@@ -81,7 +81,7 @@
    "exact_hi": 0.83
   },
   {
-   "platform": "Generic robot (Euler-Lagrange/underactuated)",
+   "platform": "Generic Euler–Lagrange",
    "n_guarantee": 104,
    "exp_guarantee": 45,
    "rate_guarantee": 43.3,
@@ -113,7 +113,7 @@
    "exact_hi": 1.45
   },
   {
-   "platform": "Soft/continuum/gripper",
+   "platform": "Soft or continuum",
    "n_guarantee": 6,
    "exp_guarantee": 4,
    "rate_guarantee": 66.7,
@@ -157,22 +157,22 @@
    0.53,
    0.71
   ],
-  "Underwater/marine": [
+  "Marine or underwater": [
    0.73,
    0.64,
    0.83
   ],
-  "Ground mobile/legged": [
+  "Ground or legged": [
    0.65,
    0.57,
    0.74
   ],
-  "Exoskeleton/rehabilitation/medical": [
+  "Exoskeleton or medical": [
    0.69,
    0.61,
    0.78
   ],
-  "Generic robot (Euler-Lagrange/underactuated)": [
+  "Generic Euler–Lagrange": [
    0.68,
    0.6,
    0.77
@@ -182,7 +182,7 @@
    0.61,
    0.77
   ],
-  "Soft/continuum/gripper": [
+  "Soft or continuum": [
    0.68,
    0.6,
    0.76

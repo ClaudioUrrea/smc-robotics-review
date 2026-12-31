@@ -1,11 +1,13 @@
 # Sliding Mode Control in Robotics: A Fifty-Year Review and Tutorial Since Utkin — data and code
 
-Companion repository of the review article by Claudio Urrea (Department of Electrical Engineering, Faculty of Engineering, University of Santiago of Chile, Las Sophoras 165, Estación Central, Santiago 9170020, Chile), submitted to *Mathematics* (MDPI).
+Companion repository of the review article by Claudio Urrea (Department of Electrical Engineering, Faculty of Engineering, University of Santiago of Chile, Las Sophoras 165, Estación Central, Santiago 9170020, Chile):
+
+Urrea, C. Sliding Mode Control in Robotics: A Fifty-Year Review and Tutorial Since Utkin. *Mathematics* **2027**, *15*, 123. https://doi.org/10.3390/math0004753140
 
 ## Contents
 | Folder | Content |
 |---|---|
-| `data/` | Table S1 (synthesis set, 311 works), Table S2 (flow of records), Table S3 (excluded records with reasons, 6464), Table S4 (mapping corpus 2016–2026, 5931 works, and pre-2016 canon, 79 works), Tables S5–S9 (revision: class-specific odds ratios and sensitivity analyses; blind codings of two samples of 60 records; keyword indicators; tutorial sweeps; full-text calibration of the experimental indicator, 80 articles), `blind_coding_author_60.csv`, `blind_coding_author_r1_60.csv`, `fulltext_calibration.csv`, `r1_corpus.json`, `r1_abstracts.json`, File S1 (search strategies), File S2 (PRISMA 2020 checklists) |
+| `data/` | Table S1 (synthesis set, 311 works), Table S2 (flow of records), Table S3 (excluded records with reasons, 6464), Table S4 (mapping corpus 2016–2026, 5931 works, and pre-2016 historical canon, 79 works), Tables S5–S9 (revision: class-specific odds ratios and sensitivity analyses; blind codings of two samples of 60 records; keyword indicators; tutorial sweeps; full-text calibration of the experimental indicator, 80 articles), `blind_coding_author_60.csv`, `blind_coding_author_r1_60.csv`, `fulltext_calibration.csv`, `r1_corpus.json`, `r1_abstracts.json`, File S1 (search strategies and record counts), Files S2a and S2b (PRISMA 2020 checklists) |
 | `protocol/` | Review protocol with dated amendments (in Spanish, as written before screening) |
 | `code/rs2/` | Record merging and deduplication, rule-based screening, citation chasing, canon checks and recall estimate |
 | `code/rs3/` | Text normalization, screening/eligibility rules, coding and blind-coding agreement (Cohen's kappa) |
@@ -42,7 +44,7 @@ python code/r1/r1_verify.py Manuscript.tex data/r1_corpus.json data/r1_abstracts
 The indicators obtained by keyword search of abstracts (Figure 6, Table S7 and the discretization indicator; `code/r1/r1_abstracts.py`) need the abstracts, which cannot be redistributed. Their output is released as `data/r1_abstracts.json`, and the identifiers and DOIs of Table S4 allow the records to be retrieved.
 
 ## Notes
-- Coding was done on titles, author keywords and abstracts; see Section 2 of the article.
+- Coding was done on titles, author keywords, and abstracts; see Section 2 of the article.
 - The raw Web of Science and Scopus exports are not redistributed because of database license terms. Tables S1, S3 and S4 give identifiers and DOIs to retrieve every record.
 - `code/rs2`–`code/rs6` document the full pipeline. They read the raw exports and intermediate files from a working folder (`./work` at the top of each script), which is not included.
 
@@ -50,8 +52,9 @@ The indicators obtained by keyword search of abstracts (Figure 6, Table S7 and t
 Code: MIT (`LICENSE`). Data and figures: CC BY 4.0 (`LICENSE-DATA.md`).
 
 ## Citation
-See `CITATION.cff`. Data and code DOI: https://doi.org/10.6084/m9.figshare.34989193. Repository: https://github.com/ClaudioUrrea/smc-robotics-review.
+See `CITATION.cff`. Article: https://doi.org/10.3390/math0004753140. Data and code DOI: https://doi.org/10.6084/m9.figshare.34989193. Repository: https://github.com/ClaudioUrrea/smc-robotics-review.
 
 ## Versions
+- v1.2: version of the published article. File S1 gives all the search strings and the record counts of Table S2; the PRISMA checklists, the row and column labels of Tables S2 and S5–S9, the category names of the coded variables in Tables S1, S3, and S4 (a one-to-one renaming: no record changes category), and the labels of Figures 1–3, 6, 7, 9, and 10 are those of the published article and its Supplementary Materials; the text checks follow the published wording. No number changes and no record changes category with respect to v1.1; the old and new category names are listed in the release notes of v1.2.
 - v1.1: adds `code/r1/`, part 2 of the tutorial, Tables S5–S9 and Figure 10. Figure files and tutorial tables are named after their number in the article.
 - v1.0: first release.

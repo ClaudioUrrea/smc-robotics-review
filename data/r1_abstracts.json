@@ -92,7 +92,7 @@
    13.5
   ]
  },
- "implicit, semi-implicit or consistent discretization": {
+ "implicit, semi-implicit, or consistent discretization": {
   "all": [
    0.1,
    0.0,
@@ -122,7 +122,7 @@
    0.9
   ]
  },
- "measurement noise": {
+ "noise or measurement error": {
   "all": [
    4.7,
    4.2,
@@ -260,13 +260,13 @@
    32.2
   ],
   "platforms": {
-   "Underwater/marine": 78,
+   "Marine or underwater": 78,
    "Aerial": 70,
    "Manipulator": 47,
-   "Ground mobile/legged": 24,
-   "Generic robot (Euler-Lagrange/underactuated)": 9,
+   "Ground or legged": 24,
+   "Generic Euler–Lagrange": 9,
    "Space": 3,
-   "Exoskeleton/rehabilitation/medical": 2
+   "Exoskeleton or medical": 2
   },
   "multi_agent": [
    39.5,
@@ -331,7 +331,7 @@
    ]
   },
   "technique": {
-   "higher-order": {
+   "Higher-order sliding mode (STA/HOSM)": {
     "count": 922,
     "share": [
      15.5,
@@ -366,7 +366,7 @@
      ]
     }
    },
-   "observer compensation": {
+   "Observer compensation": {
     "count": 660,
     "share": [
      11.1,
@@ -401,7 +401,7 @@
      ]
     }
    },
-   "adaptive gain": {
+   "Adaptive gain": {
     "count": 544,
     "share": [
      9.2,
@@ -436,7 +436,7 @@
      ]
     }
    },
-   "boundary layer": {
+   "Boundary layer or continuous approximation": {
     "count": 362,
     "share": [
      6.1,
@@ -471,7 +471,7 @@
      ]
     }
    },
-   "mentioned, no technique": {
+   "Chattering mentioned, no technique named": {
     "count": 670,
     "share": [
      11.3,
@@ -577,7 +577,7 @@
    "n_exp": 86,
    "time_guarantee": 28.0
   },
-  "Marine path following, positioning, and docking": {
+  "Marine path-following, positioning, and docking": {
    "n": 229,
    "share": 3.9,
    "experimental": [
@@ -621,7 +621,7 @@
    "n_exp": 63,
    "time_guarantee": 26.8
   },
-  "Human-robot interaction and collaboration": {
+  "Human–robot interaction and collaboration": {
    "n": 122,
    "share": 2.1,
    "experimental": [

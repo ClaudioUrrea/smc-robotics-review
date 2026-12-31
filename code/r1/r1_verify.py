@@ -10,11 +10,10 @@ def need(s, what=""):
     global n; n += 1
     if s not in tex: fails.append(f"{what}: {s!r}")
 # --- class-specific table and heterogeneity
-names = {"Manipulator": "Manipulator", "Aerial": "Aerial", "Underwater/marine": "Marine or underwater", "Ground mobile/legged": "Ground or legged",
-         "Exoskeleton/rehabilitation/medical": "Exoskeleton or medical", "Generic robot (Euler-Lagrange/underactuated)": "Generic Euler--Lagrange", "Space": "Space", "Soft/continuum/gripper": "Soft or continuum"}
+names = {p: p.replace("–", "--") for p in ("Manipulator", "Aerial", "Marine or underwater", "Ground or legged", "Exoskeleton or medical", "Generic Euler–Lagrange", "Space", "Soft or continuum")}   # data names are those of Table 4; LaTeX writes the en dash as --
 for r in C["platform_table"]:
     need(f"{names[r['platform']]} & {r['n_guarantee']} & {r['rate_guarantee']:.1f} & {r['n_rest']} & {r['rate_rest']:.1f} & " + f"{r['diff_pp']:.1f}".replace("-", "$-$") + f" & {r['OR_year_adj']:.2f} ({r['lo']:.2f}--{r['hi']:.2f})", "platform row")
-il = C["interaction_LR"]; need(f"\\chi^2={il['chi2']:.1f}$ with 7 degrees of freedom, $p={il['p']:.3f}$", "interaction"); need(f"$I^2={C['woolf_Q']['I2']:.0f}\\%$", "I2")
+il = C["interaction_LR"]; need(f"\\chi^2={il['chi2']:.1f}$ with seven degrees of freedom, $p={il['p']:.3f}$", "interaction"); need(f"$I^2={C['woolf_Q']['I2']:.0f}\\%$", "I2")
 need(f"Mantel--Haenszel odds ratio stratified by platform is {C['mantel_haenszel_OR']:.2f}", "MH")
 re_ = C["random_effects"]; need(f"{re_['OR']:.2f} ({re_['lo']:.2f}--{re_['hi']:.2f}) with a 95\\% prediction interval of {re_['pred_lo']:.2f}--{re_['pred_hi']:.2f}", "random effects")
 loo = [v[0] for v in C["leave_one_platform_out"].values()]; need(f"between {min(loo):.2f} and {max(loo):.2f}", "leave one out")
@@ -26,17 +25,17 @@ need(f"Fisher's exact test, $p={k['fisher_p_PPV']:.2f}$", "Fisher"); need(f"is {
 need(f"${g1['PPV']:.2f}\\times{t['rate_guarantee']:.2f}+{g1['FOR']:.2f}\\times{1-t['rate_guarantee']:.2f}={k['corrected_rate_guarantee']:.2f}$", "corrected rate guarantee"); assert g0["FN"] == 0; need(f"${g0['PPV']:.2f}\\times{t['rate_rest']:.2f}={k['corrected_rate_rest']:.2f}$", "corrected rate rest")
 need(f"corpus is {k['corrected_prevalence_point']:.2f}, against an observed {k['p_obs']:.2f}", "corrected prevalence"); need(f"factor of {k['ratio_obs_over_corrected']:.2f}, or {100*(k['p_obs']-k['corrected_prevalence_point']):.0f} percentage points", "ratio")
 mc = k["corrected_prevalence_mc"]; rm = k["ratio_mc"]; need(f"median corrected prevalence of {pc(mc[0])}\\% (95\\% interval {pc(mc[1])}--{pc(mc[2])}\\%) and a factor of {rm[0]:.2f} ({rm[1]:.2f}--{rm[2]:.2f})", "Monte Carlo")
-need(f"({pc(k['corrected_prevalence_point'])}\\% after the calibration of Section~\\ref{{sec:coding}}; 95\\% interval {pc(mc[1])}--{pc(mc[2])}\\%)", "corrected prevalence in results")
+need(f"({pc(k['corrected_prevalence_point'])}\\% after the calibration in Section~\\ref{{sec:coding}}; 95\\% interval {pc(mc[1])}--{pc(mc[2])}\\%)", "corrected prevalence in results")
 s1, s2 = k["sample1"], k["sample2"]; need(f"13 of the 15 coded positives" if (s1["confirmed"], s1["coded_positive"]) == (13, 15) else "#", "sample 1"); need(f"none of the {s1['coded_negative_classifiable']} coded negatives", "sample 1 negatives")
 need(f"{s2['confirmed']} of the {s2['coded_positive']} coded positives reported experiments or HIL tests, and one of the {s2['coded_negative']} coded negatives did", "sample 2"); assert s2["false_negatives"] == 1
-need(f"Of the {s1['coded_positive']+s1['coded_negative_classifiable']+s2['coded_positive']+s2['coded_negative']} classified articles, {k['n_in_final_corpus']} belong to the final corpus", "articles")
+need(f"Of the {s1['coded_positive']+s1['coded_negative_classifiable']+s2['coded_positive']+s2['coded_negative']} classified articles, \\mbox{{{k['n_in_final_corpus']} belonged}} to the final corpus", "articles")
 om = k["corrected_OR_mc"]; need(f"corrected rates of {pc(k['corrected_rate_guarantee'])}\\% and {pc(k['corrected_rate_rest'])}\\% and a corrected odds ratio of {k['corrected_OR_point']:.2f}", "corrected OR")
-need(f"wide ({om[1]:.2f}--{om[2]:.2f})", "corrected OR interval"); need(f"{pc(k['prob_corrected_OR_below_1'])}\\% of the Monte Carlo draws lie below 1", "P(OR<1)")
+need(f"wide ({om[1]:.2f}--{om[2]:.2f})", "corrected OR interval"); need(f"{pc(k['prob_corrected_OR_below_1'])}\\% of the Monte Carlo draws lie below one", "P(OR<1)")
 need(f"between {pc(t['FN_excess_needed_equal_PPV'])}\\% (equal predictive values) and {pc(t['FN_excess_needed_group_PPV'])}\\% (observed predictive values)", "tipping"); need(f"one in {t['n_neg_guarantee']} such works ({pc(t['FOR_guarantee'])}\\%; 95\\% CI {pc(t['FOR_CI_guarantee'][0])}--{pc(t['FOR_CI_guarantee'][1])}\\%) and none in {g0['n_neg']} of the others", "audit negatives")
 assert g1["FN"] == 1 and t["FOR_guarantee"] < t["FN_excess_needed_equal_PPV"] < t["FN_excess_needed_group_PPV"] <= t["FOR_upper_guarantee"] + 0.001
 fi = C["fulltext_implementation"]; assert (fi["n_confirmed"], fi["control_period_or_rate_stated"], fi["discretization_of_law_stated"]) == (11, 3, 0); need("Of the eleven articles with experiments or HIL tests"); need("one of the eleven abstracts")
 need(f"the 95\\% CI of the first share is {fi['stated_CI'][0]}--{fi['stated_CI'][1]}\\%", "full-text implementation")
-x = A["strict_experimental_indicator"]; need(f"removes {x['dropped']} coded positives ({x['dropped_share_guarantee']}\\% of those with a time guarantee and {x['dropped_share_rest']}\\% of the rest)", "strict dropped")
+x = A["strict_experimental_indicator"]; need(f"removed {x['dropped']} coded positives ({x['dropped_share_guarantee']}\\% of those with a time guarantee and {x['dropped_share_rest']}\\% of the rest)", "strict dropped")
 need(f"rates at {x['rate_guarantee']:.0f}\\% and {x['rate_rest']:.0f}\\% and the odds ratio adjusted for platform and year at {x['OR'][0]:.2f} ({x['OR'][1]:.2f}--{x['OR'][2]:.2f})", "strict OR")
 g = [x["OR"] for x in C["misclassification_grid"]]; need(f"lies between {min(g):.2f} and {max(g):.2f}, against a crude value of {C['crude_OR']:.2f}", "misclassification")
 # --- reliability
@@ -49,23 +48,24 @@ fs = C["agreement_fresh_sample"]; ft, fi_ = fs["time_guarantee_label"], fs["inte
 need(f"in {ft['agree']} of the {ft['n']} records ($\\kappa={ft['kappa']:.2f}$; bootstrap 95\\% CI {ft['kappa_CI'][0]:.2f}--{ft['kappa_CI'][1]:.2f})", "fresh kappa")
 need(f"confirmed {ft['both']} of the {ft['labeled']} labeled records and all {ft['neither']} unlabeled ones", "fresh confirmed")
 need(f"also {fi_['agree']} of {fi_['n']} ($\\kappa={fi_['kappa']:.2f}$; {fi_['kappa_CI'][0]:.2f}--{fi_['kappa_CI'][1]:.2f})", "fresh ISM")
-need(f"gives {ft['sensitivity_weighted']:.2f} and {ft['specificity_weighted']:.2f} for the label", "fresh Se/Sp"); need(f"the time-guarantee label reaches $\\kappa={ft['kappa']:.2f}$", "fresh kappa in discussion")
+need(f"gives {ft['sensitivity_weighted']:.2f} and {ft['specificity_weighted']:.2f} for the label", "fresh Se/Sp"); need(f"the time-guarantee label reached $\\kappa={ft['kappa']:.2f}$", "fresh kappa in discussion")
 need(f"= 0.83--{ft['kappa']:.2f})", "kappa range in abstract")
 # --- abstracts indicators
 d0 = A["discretization (original indicator)"]; d1 = A["sampling period or rate stated"]; d2 = A["embedded or real-time hardware named"]; d3 = A["any of the first three"]
 need(f"Among the {A['n_experimental']} works coded with experimental or HIL validation, {d0['experimental'][0]:.1f}\\% mention discretization, {d1['experimental'][0]:.1f}\\% state", "impl 1")
 need(f"{d2['experimental'][0]:.1f}\\% name an embedded or real-time platform; {d3['experimental'][0]:.1f}\\% ({d3['experimental'][1]:.1f}--{d3['experimental'][2]:.1f}\\%)", "impl 2")
 need(f"the share is {d3['time_guarantee_experimental'][0]:.1f}\\%", "impl 3"); need(f"; {d0['count']} works) mention discretization", "108")
-assert A["implicit, semi-implicit or consistent discretization"]["count"] == 3; need("Only three abstracts in the corpus name an implicit", "three abstracts")
-ch = A["chattering"]; need(f"{ch['word_in_title_abstract_keywords'][0]:.0f}\\% of the works ({ch['count']})", "chatter word"); need(f"{ch['chatter_free_claim'][0]:.1f}\\% claim that it is eliminated", "chatter-free")
+assert A["implicit, semi-implicit, or consistent discretization"]["count"] == 3; need("Only three abstracts in the corpus name an implicit", "three abstracts")
+ch = A["chattering"]; need(f"{ch['word_in_title_abstract_keywords'][0]:.0f}\\% of the works ({ch['count']})", "chatter word"); need(f"{ch['chatter_free_claim'][0]:.1f}\\% claim that it was eliminated", "chatter-free")
 need(f"{ch['parasitic_or_actuator_dynamics'][0]:.1f}\\% refer to the actuator or unmodeled dynamics", "parasitic")
-for key, lab in [("higher-order", "Higher-order sliding mode (STA/HOSM)"), ("observer compensation", "Observer compensation"), ("adaptive gain", "Adaptive gain"), ("boundary layer", "Boundary layer or continuous approximation"), ("mentioned, no technique", "Chattering mentioned, no technique named")]:
-    q = ch["technique"][key]; need(f"{lab} & {q['count']} & {q['share'][0]:.1f} & " + " & ".join(f"{q['by_period'][p][0]:.1f}" for p in ("2016-2018", "2019-2021", "2022-2024", "2025-2026")) + f" & {q['experimental'][0]:.1f}", "chat row")
+for lab, q in ch["technique"].items():   # the keys are the row labels of Table 5
+    need(f"{lab} & {q['count']} & {q['share'][0]:.1f} & " + " & ".join(f"{q['by_period'][p][0]:.1f}" for p in ("2016-2018", "2019-2021", "2022-2024", "2025-2026")) + f" & {q['experimental'][0]:.1f}", "chat row")
 ev = A["event_triggered"]; need(f"with {ev['count']} works ({ev['share'][0]:.1f}\\%)", "event count"); need(f"({ev['experimental'][0]:.0f}\\%; 95\\% CI {ev['experimental'][1]:.0f}--{ev['experimental'][2]:.0f}\\%)", "event exp")
 need(f"Second, {ev['with_time_guarantee'][0]:.0f}\\% of the event-triggered works claim", "event guarantee"); need(f"Third, {ev['zeno_mentioned'][0]:.0f}\\% of these abstracts mention Zeno", "event zeno"); need(f"but only {ev['also_discretization'][0]:.0f}\\% also treat", "event disc")
 need(f"{ev['multi_agent'][0]:.0f}\\% of these works are multi-agent", "event multi"); assert round(ev["by_period"]["2016-2018"][0], 1) == 0.4 and round(ev["by_period"]["2025-2026"][0], 1) == 6.3
 for kq, q in A["domains"].items():
-    need(f"{kq} & {q['n']} & {q['share']:.1f} & {q['experimental'][0]:.0f} ({q['experimental'][1]:.0f}--{q['experimental'][2]:.0f}) & {q['time_guarantee']:.0f}", "domain row")
+    kt = kq.replace("–", "--")   # the keys are the row labels of Table 6; LaTeX writes the en dash as --
+    need(f"{kt} & {q['n']} & {q['share']:.1f} & {q['experimental'][0]:.0f} ({q['experimental'][1]:.0f}--{q['experimental'][2]:.0f}) & {q['time_guarantee']:.0f}", "domain row")
 # --- tutorial sweeps
 assert len(D) == 282 and not any(r["diverged"] for r in D); need("282 simulations"); need("390 simulations")
 f = lambda c, k: float(T5[c][k])

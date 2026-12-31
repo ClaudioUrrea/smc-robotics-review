@@ -18,7 +18,7 @@ with open(os.path.join(here,"Table_09_tutorial.csv"),"w",newline="") as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 cols={'SMC + boundary layer':'#1f4e79','Super-twisting':'#548235','NTSM':'#c55a11','Fixed-time STA':'#9e2a2b'}
 fig,ax=plt.subplots(1,3,figsize=(7.2,2.9))
-for k,(key,lab,log) in enumerate([("rmse","Tracking RMSE (rad)",True),("tv","Torque total variation (N·m/s)",True),("hf","Torque HF RMS (N·m)",True)]):
+for k,(key,lab,log) in enumerate([("rmse","Tracking RMSE (rad)",True),("tv","Total torque variation (N·m/s)",True),("hf","HF RMS of the torque (N·m)",True)]):
   for nm,c in cols.items():
     for nz,ls in (("no","-"),("yes","--")):
       y=[r[key+"_mean"] for r in rows if r['controller']==nm and r['noise']==nz]

@@ -16,7 +16,7 @@ m = d[d["set"] != "historical canon (pre-2016)"].copy()
 m["yr"] = m.year.clip(upper=2026)                     # 16 early-access records dated 2027 are counted in 2026
 L = m.variant_labels.fillna("").str.split("; ")
 has = lambda lab: L.apply(lambda x: lab in x).values
-FT, CONV = has("Finite/fixed/predefined time"), has("Conventional/first order")
+FT, CONV = has("Finite/fixed/predefined time"), has("Conventional (1st order)")
 EXP = m.validation.fillna("").str.contains("experiment|HIL").values
 HIL = m.validation.fillna("").str.contains("HIL").values
 yr = m.yr.values; n = len(m); fails = []
@@ -49,27 +49,27 @@ show("Works in 2016 / 2026 (incl. 16 early access 2027)", (int((yr==2016).sum())
 P1, P2 = (yr >= 2016) & (yr <= 2018), yr >= 2024
 show("Time-guarantee share 2016-18 / 2024-26 (%)", (round(100*FT[P1].mean(), 1), round(100*FT[P2].mean(), 1)), "Finite/fixed/predefined time & 18.9 & 38.7")
 nl = L.apply(len).values
-show("Works with >=2 / >=3 variant labels (%)", (pct(100*(nl>=2).mean()), pct(100*(nl>=3).mean())), "72\\% of the 5931 works carry two or more variant labels and 46\\%")
-e, lo, hi = wilson(EXP.sum(), n); show("Experimental or HIL validation (%)", f"{e:.1f} ({lo:.1f}-{hi:.1f})", "observed in 38\\% of works")
+show("Works with >=2 / >=3 variant labels (%)", (pct(100*(nl>=2).mean()), pct(100*(nl>=3).mean())), "72\\% of the 5931 works contain two or more variant labels, and 46\\%")
+e, lo, hi = wilson(EXP.sum(), n); show("Experimental or HIL validation (%)", f"{e:.1f} ({lo:.1f}-{hi:.1f})", "observed in 38\\% of the studies")
 e, lo, hi = wilson(EXP[FT].sum(), FT.sum()); show("  time-guarantee works (%)", f"{e:.1f} ({lo:.1f}-{hi:.1f})", "31\\% of cases (95\\% CI 29--33\\%)")
 show("  remaining works (%)", f"{100*EXP[~FT].mean():.1f}", "compared with 41\\% for the remaining works")
 e, lo, hi = wilson(EXP[CONV].sum(), CONV.sum()); show("  conventional first-order (%)", f"{e:.1f} ({lo:.0f}-{hi:.0f})", "47\\% for conventional first-order SMC")
 o = OR(FT); show("Adjusted OR, time guarantee (platform + year)", "%.2f (%.2f-%.2f)" % o, "0.68 (0.60--0.76)")
-expl = m.convergence_stated.isin(["finite time", "fixed time", "prescribed/predefined"]).values
+expl = m.convergence_stated.isin(["finite time", "fixed time", "predefined/prescribed"]).values
 show("  same, explicit claims only", "%.2f (%.2f-%.2f)" % OR(expl), "gives 0.68 when the group is defined by explicit claims only")
-fx = m.convergence_stated.isin(["fixed time", "prescribed/predefined"]).values
+fx = m.convergence_stated.isin(["fixed time", "predefined/prescribed"]).values
 show("  same, fixed or predefined only", "%.2f (%.2f-%.2f)" % OR(fx), "0.64 (0.53--0.77)")
 strict = ((m.platform_level == "main") & m.title.str.contains(r"sliding|super[\s-]*twisting|\bSMC\b|variable structure", case=False, regex=True)).values
 show("Strict core size", int(strict.sum()), "3590 works")
 show("  adjusted OR in the strict core", "%.2f (%.2f-%.2f)" % OR(FT, mask=strict), "OR 0.79, 95\\% CI 0.68--0.92")
 diffs = {p: round(100*(EXP[(m.platform==p).values & ~FT].mean() - EXP[(m.platform==p).values & FT].mean())) for p in m.platform.unique()}
 show("Validation gap within platforms (pp, min-max)", (min(diffs.values()), max(diffs.values())), "by 1 to 17 percentage points")
-for lab, needle in [("Manipulator", "1681 manipulator works"), ("Aerial", "1485 aerial"), ("Underwater/marine", "1105 marine"), ("Space", "129 space")]:
+for lab, needle in [("Manipulator", "1681 manipulator works"), ("Aerial", "1485 aerial"), ("Marine or underwater", "1105 marine"), ("Space", "129 space")]:
     show(f"Platform count: {lab}", int((m.platform == lab).sum()), needle)
 show("Tracking / formation / force (%)", (pct(100*(m.control_task=="tracking").mean()), pct(100*(m.control_task=="formation").mean()), round(100*(m.control_task=="force/contact").mean(), 1)), "Tracking is the declared control task in 67\\% of works, formation in 11\\%, force or contact in 4.5\\%")
-show("Records with neither the word chattering nor a remedy (%)", pct(100*(m.chattering_treatment=="not reported in abstract").mean()), "and 54\\% do neither")
+show("Records with neither the word chattering nor a remedy (%)", pct(100*(m.chattering_treatment=="neither the word nor a technique").mean()), "and 54\\% did neither")
 ct = m.chattering_treatment.fillna("")
-show("Chattering techniques (HOSM, observer, adaptive, boundary layer)", tuple(int(ct.str.contains(k).sum()) for k in ["higher order", "observer compensation", "adaptive gain", "boundary layer"]), "remedy (922 works), followed by observer compensation (660), adaptive gain (544), and the boundary layer (362)")
+show("Chattering techniques (HOSM, observer, adaptive, boundary layer)", tuple(int(ct.str.contains(k).sum()) for k in ["higher-order", "observer compensation", "adaptive gain", "boundary layer"]), "remedy (922 works), followed by observer compensation (660), adaptive gain (544), and the boundary layer (362)")
 show("Works mentioning code", int((m.code_availability == "yes (mentioned)").sum()), "Ten of the 5931")
 show("HIL 2016-18 / 2025-26 (%)", (round(100*HIL[P1].mean(), 1), round(100*HIL[(yr >= 2025)].mean(), 1)), "0.4\\% (2016--2018) to 2.5\\% (2025--2026) of the works")
 A, B = has("Terminal (TSM/NTSM/FTSM)"), FT

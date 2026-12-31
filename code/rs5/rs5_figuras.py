@@ -18,15 +18,15 @@ EN={"Adaptativo":"Adaptive","Backstepping híbrido":"Backstepping hybrid","Basad
 "Integral (ISM)":"Integral (ISM)","Inteligente (neuronal/difuso/aprendizaje)":"Intelligent (NN/fuzzy/RL)","MPC híbrido":"MPC hybrid",
 "Multiagente/formación":"Multi-agent/formation","Optimización metaheurística":"Metaheuristic tuning","STA/HOSM":"STA/HOSM",
 "Terminal (TSM/NTSM/FTSM)":"Terminal (TSM/NTSM/FTSM)","Tiempo finito/fijo/predefinido":"Finite/fixed/predefined time","Tolerante a fallas":"Fault-tolerant"}
-ENP={"Manipulador":"Manipulator","Aéreo":"Aerial","Submarino/marino":"Marine/underwater","Móvil terrestre/patas":"Ground/legged",
-"Exoesqueleto/rehabilitación/médico":"Exo/medical","Robot genérico (EL/subactuado)":"Generic Euler–Lagrange","Espacial":"Space","Blando/continuo/pinza":"Soft/continuum"}
+ENP={"Manipulador":"Manipulator","Aéreo":"Aerial","Submarino/marino":"Marine or underwater","Móvil terrestre/patas":"Ground or legged",
+"Exoesqueleto/rehabilitación/médico":"Exoskeleton or medical","Robot genérico (EL/subactuado)":"Generic Euler–Lagrange","Espacial":"Space","Blando/continuo/pinza":"Soft or continuum"}
 C={"b":"#1f4e79","o":"#c55a11","g":"#548235","r":"#9e2a2b","k":"#404040","l":"#8faadc"}
 def save(fig,name): fig.savefig(os.path.join(OUT,name+".pdf"),bbox_inches="tight"); fig.savefig(os.path.join(OUT,name+".png"),dpi=600,bbox_inches="tight"); plt.close(fig)
 
 # F1 timeline
-ev=[(1967,"Variable-structure\nsystems (Emel'yanov)"),(1977,"Utkin: sliding modes\nin control (foundational)"),(1983,"Slotine–Sastry:\nrobot sliding surfaces"),
+ev=[(1967,"Variable structure\nsystems (Emel'yanov)"),(1977,"Utkin: sliding modes\nin control (foundational)"),(1983,"Slotine–Sastry:\nrobot sliding surfaces"),
 (1992,"Terminal SMC\nin manipulators"),(1993,"Higher-order SMC\n(Levant)"),(1996,"Integral SM\n(Utkin–Shi)"),(2003,"Super-twisting\noutput feedback"),
-(2012,"Fixed-time\nstability (Polyakov)"),(2016,"Mapping corpus\nbegins (n = 5931)"),(2026,"2024–26: 39%\ndeclare finite/\nfixed/predefined\ntime guarantees")]
+(2012,"Fixed-time\nstability (Polyakov)"),(2016,"Mapping corpus\nbegins (n = 5931)"),(2026,"2024–2026: 39%\ndeclare finite/\nfixed/predefined\ntime guarantees")]
 fig,ax=plt.subplots(figsize=(7.2,2.9)); ax.axhline(0,color=C["k"],lw=1)
 HT=[1.25,-0.5,0.5,-1.35,1.2,-0.5,0.5,-1.35,1.95,0.5]
 HA={5:"left"}
@@ -76,7 +76,7 @@ ax.set_ylabel("Works (%)"); ax.tick_params(axis="x",rotation=60); ax.legend(font
 save(fig,"Figure_05_guarantees")
 
 # F5 emerging topics
-per=["2016–18","2019–21","2022–24","2025–26"]
+per=["2016–2018","2019–2021","2022–2024","2025–2026"]
 sel5=["aprendizaje por refuerzo","aprendizaje profundo/datos","desempeño prescrito (PPC)","barrera/restricciones","saturación de entrada","disparo por eventos","implementación discreta/digital"]
 l5=["Reinforcement learning","Deep/data-driven","Prescribed performance","Barrier/constraints","Input saturation","Event-triggered","Discrete/digital implementation"]
 
@@ -87,19 +87,19 @@ ax.set_ylabel("Works mentioning topic (%)"); ax.legend(fontsize=7.8,frameon=Fals
 
 # F6 SLIDE schema
 fig,ax=plt.subplots(figsize=(7.2,3.6)); ax.axis("off"); ax.set_xlim(0,100); ax.set_ylim(0,50)
-cols6=[("S","Surface",["Conventional","Integral (ISM)","Terminal\n(TSM/NTSM)","Higher-order/STA"],C["b"]),
-("L","Layers",["Observer/\nestimator","Adaptation","Learning\n(NN/RL)","Fractional, hybrid,\nfault-tolerant,\nmulti-agent"],C["o"]),
-("I","Implementation",["Continuous time","Discrete/sampled","Implicit","Event-triggered"],C["g"]),
-("D","Deadline",["Asymptotic","Finite time","Fixed time","Predefined"],C["r"]),
-("E","Embodiment",["Manipulator,\naerial","Marine,\nground","Exo/medical,\nspace","Soft,\ngeneric"],"#7030a0")]
+cols6=[("S","Surface",["Conventional","Integral (ISM)","Terminal\n(TSM/NTSM/FTSM)","Higher-order\n(STA/HOSM)"],C["b"]),
+("L","Layers",["Observer/\nestimator","Adaptation","Learning\n(NN/fuzzy/RL)","Fractional, hybrid,\nfault-tolerant,\nmulti-agent"],C["o"]),
+("I","Implementation",["Continuous time","Discrete/sampled","Implicit/consistent","Event-triggered"],C["g"]),
+("D","Deadline",["Asymptotic/\nexponential","Finite time","Fixed time","Predefined/\nprescribed"],C["r"]),
+("E","Embodiment",["Manipulator,\naerial","Marine or\nunderwater,\nground or legged","Exoskeleton or\nmedical,\nspace","Soft or continuum,\ngeneric\nEuler–Lagrange"],"#7030a0")]
 for i,(k,name,items,c) in enumerate(cols6):
     x=1+i*19.6; ax.add_patch(FancyBboxPatch((x,40),18,8,boxstyle="round,pad=0.3",fc=c,ec="none"))
     ax.text(x+9,44,f"{k}\n{name}",ha="center",va="center",color="white",fontsize=8.8,weight="bold",linespacing=1.1)
     for j,it in enumerate(items):
         ax.add_patch(FancyBboxPatch((x,29.5-j*7.2),18,5.6,boxstyle="round,pad=0.2",fc="white",ec=c,lw=0.9))
         ax.text(x+9,32.3-j*7.2,it,ha="center",va="center",fontsize=7.3,linespacing=1.0)
-ax.text(50,-1.8,"Typical design: extended-state observer + adaptive NTSM, fixed time, event-triggered, underwater vehicle  →  S: terminal · L: {observer, adaptation} · I: event · D: fixed · E: marine",
-        ha="center",fontsize=7.6,style="italic"); save(fig,"Figure_03_SLIDE")
+ax.text(50,-1.8,"Example: extended-state observer + adaptive NTSM, fixed time, event-triggered, underwater vehicle → S: terminal; L: {observer, adaptation}; I: event-triggered; D: fixed time; E: marine",
+        ha="center",fontsize=7.4,style="italic"); save(fig,"Figure_03_SLIDE")
 
 # F7 forest plot
 ex=R["exp_multivariable"]; keys=sorted(ex,key=lambda k:ex[k]["OR"])
@@ -120,7 +120,7 @@ fig,ax=plt.subplots(figsize=(7.2,7.4)); ax.axis("off"); ax.set_xlim(0,100); ax.s
 def box(x,y,w,h,t,fc="#eaf1f8"):
     ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=0.25",fc=fc,ec=C["b"],lw=0.9)); ax.text(x+w/2,y+h/2,t,ha="center",va="center",fontsize=9.1)
 def arr(x1,y1,x2,y2): ax.annotate("",xy=(x2,y2),xytext=(x1,y1),arrowprops=dict(arrowstyle="->",color=C["k"],lw=0.9))
-f=lambda v:f"{v:,}"
+f=lambda v:f"{v:,}" if v>=10000 else str(v)  # MDPI style: thousands separator only from five digits
 ax.text(-1,93,"Identification",rotation=90,va="center",fontsize=9.8,weight="bold"); ax.text(-1,58,"Screening",rotation=90,va="center",fontsize=9.8,weight="bold"); ax.text(-1,14,"Included",rotation=90,va="center",fontsize=9.8,weight="bold")
 box(3,87,22,11,f"Web of Science\n(n = {f(wos+extra_wos)})"); box(27,87,20,11,f"Scopus\n(n = {f(sco)})"); box(49,87,22,11,f"Citation chasing\n(n = {f(snow)})"); box(73,87,24,11,f"Expert canon\n(n = {canon})")
 for x in (14,37,60,85): arr(x,87,x,83.5)
@@ -128,7 +128,7 @@ box(3,73,57,9,f"Records identified (n = {f(ident)})"); box(66,73,31,9,f"Duplicat
 box(3,58,57,9,f"Records screened on title and abstract\n(n = {f(uniq)})"); box(66,58,31,9,f"Records excluded\n(n = {f(ex2)})","#fbe5d6"); arr(60,62.5,66,62.5); arr(31.5,58,31.5,53.5)
 box(3,42,57,10.5,f"Records assessed for eligibility\n(n = {f(keep)})"); box(66,39,31,16,f"Excluded at eligibility\n(n = {f(ex3)}): SMC not\nthe main method, no\nrobotic platform, or\nno abstract","#fbe5d6"); arr(60,47,66,47); arr(31.5,42,31.5,37.5)
 box(3,22,57,14.5,f"Mapping corpus 2016–2026 (n = {f(mapc)})\nPre-2016 historical canon (n = {canonin})\nContext records, not primary evidence (n = {ctx};\nincludes {ctx32} reclassified at eligibility)"); arr(31.5,22,31.5,17.5)
-box(3,4,57,12.5,f"Citable synthesis corpus (n = {syn})\n(curated by variant × platform\ncell, reviews and canon)","#e2efda")
+box(3,4,57,12.5,f"Synthesis set (n = {syn})\n(curated by variant × platform\ncell, reviews, and canon)","#e2efda")
 assert ident-dup==uniq and keep-ex3==mapc+canonin+ctx and uniq-ex2==keep
 save(fig,"Figure_01_PRISMA")
 print("ok",ident,dup,wos,sco,snow,canon,uniq,ex2,keep,ev3,ex3,ctx32,mapc,canonin,ctx,syn)

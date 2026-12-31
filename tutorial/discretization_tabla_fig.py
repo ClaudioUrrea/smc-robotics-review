@@ -57,11 +57,11 @@ ax[0].text(0.55, 2.4e-4, "Slope 1", fontsize=7.5, color="0.3", rotation=25); ax[
 ax[0].set_ylabel("Sliding accuracy max $|s|$ (rad/s)", fontsize=9.1)
 for c in names:
     ax[1].plot(ms_, [A(c, t, "hf") for t in TS], ls="-" if c.endswith("E") else "--", marker="o", ms=3, color=col[c[:3]], lw=1.4 if c != "STA-I" else 2.6, alpha=1 if c != "STA-I" else 0.45, zorder=2 if c != "STA-I" else 1)
-ax[1].set_ylabel("Torque HF RMS, no noise (N·m)", fontsize=9.1)
+ax[1].set_ylabel("HF RMS of the torque, no noise (N·m)", fontsize=9.1)
 for c in names:
     ax[2].plot(SC, [B(c, s, "hf") for s in SC], ls="-" if c.endswith("E") else "--", marker="o", ms=3, color=col[c[:3]])
 ax[2].plot([0.1, 10], [0.25*(x/0.1)**0.5 for x in (0.1, 10)], color="0.45", lw=0.7); ax[2].text(1.6, 0.62, "Slope 1/2", fontsize=7.5, color="0.3", rotation=22)
-ax[2].set_ylabel("Torque HF RMS, $T_s$ = 1 ms (N·m)", fontsize=9.1); ax[2].set_xlabel("Noise amplitude (× nominal)")
+ax[2].set_ylabel("HF RMS of the torque, $T_s$ = 1 ms (N·m)", fontsize=9.1); ax[2].set_xlabel("Noise amplitude (× nominal)")
 for k in (0, 1):
     ax[k].set_xticks([0.25, 0.5, 1, 2, 5, 10]); ax[k].set_xlabel("Sampling period $T_s$ (ms)")
 for a, t in zip(ax, "abc"): a.set_title("("+t+")", fontsize=9.5, loc="left", pad=3)

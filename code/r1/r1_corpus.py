@@ -35,8 +35,8 @@ def wilson(k, N, z=1.959964):
     p = k/N; c = (p+z*z/(2*N))/(1+z*z/N); h = z*np.sqrt(p*(1-p)/N+z*z/(4*N*N))/(1+z*z/N); return p, c-h, c+h
 
 # ---------- 1. platform-specific odds ratios
-order = ["Manipulator", "Aerial", "Underwater/marine", "Ground mobile/legged", "Exoskeleton/rehabilitation/medical",
-         "Generic robot (Euler-Lagrange/underactuated)", "Space", "Soft/continuum/gripper"]
+order = ["Manipulator", "Aerial", "Marine or underwater", "Ground or legged", "Exoskeleton or medical",
+         "Generic Euler–Lagrange", "Space", "Soft or continuum"]
 rows = []; mh_num = mh_den = 0.0; lw = []; ww = []
 for p in order:
     k = (m.platform == p).values
@@ -132,14 +132,14 @@ if True:
         if col.replace("author_", "rule_v22_") in bc.columns:
             o = [bc.loc[i, col.replace("author_", "rule_v22_")] == "yes" for i in ids]; out[name]["kappa_before"] = kappa(a, o)[1]
     # explicit-claim indicator (rule unchanged since before the blind coding)
-    a_ = np.array([bc.loc[i, "author_time_guarantee"] == "yes" for i in ids]); e_ = np.array([S.loc[i, "convergence_stated"] in ("finite time", "fixed time", "prescribed/predefined") for i in ids])
+    a_ = np.array([bc.loc[i, "author_time_guarantee"] == "yes" for i in ids]); e_ = np.array([S.loc[i, "convergence_stated"] in ("finite time", "fixed time", "predefined/prescribed") for i in ids])
     po, k = kappa(a_, e_); r2 = np.random.default_rng(7); bs = []
     for _ in range(5000):
         j = r2.integers(0, len(ids), len(ids)); bs.append(kappa(a_[j], e_[j])[1])
     out["explicit_claim_vs_author"] = dict(agreement=po, kappa=k, kappa_CI=[round(float(x), 2) for x in np.percentile(bs, [2.5, 97.5])], agreement_CI=[round(100*x, 1) for x in wilson(int((a_ == e_).sum()), len(ids))[1:]],
         both=int((a_ & e_).sum()), author_only=int((a_ & ~e_).sum()), rule_only=int((~a_ & e_).sum()), neither=int((~a_ & ~e_).sum()),
         sensitivity=round(float((a_ & e_).sum()/a_.sum()), 3), specificity=round(float((~a_ & ~e_).sum()/(~a_).sum()), 3))
-    expl = m.convergence_stated.isin(["finite time", "fixed time", "prescribed/predefined"]).values
+    expl = m.convergence_stated.isin(["finite time", "fixed time", "predefined/prescribed"]).values
     out["label_vs_explicit_corpus"] = dict(both=int((FT & expl).sum()), label_only=int((FT & ~expl).sum()), explicit_only=int((~FT & expl).sum()), neither=int((~FT & ~expl).sum()))
     a = [bc.loc[i, "author_experimental"] == "yes" for i in ids]; f = [bool(EXP[list(m.id).index(i)]) for i in ids]
     out["experimental_final"] = dict(zip(["agreement", "kappa"], kappa(a, f)))
@@ -158,7 +158,7 @@ if True:
     f1.update(labeled=f1["both"]+f1["rule_only"], unlabeled=f1["neither"]+f1["author_only"], label_share_corpus=round(pl, 4),
               sensitivity_weighted=round(ppv_l*pl/(ppv_l*pl+(1-npv_l)*(1-pl)), 2), specificity_weighted=round(npv_l*(1-pl)/(npv_l*(1-pl)+(1-ppv_l)*pl), 2))
     R["agreement_fresh_sample"] = {"time_guarantee_label": f1,
-        "explicit_claim": fresh("author_time_guarantee", lambda i: S.loc[i, "convergence_stated"] in ("finite time", "fixed time", "prescribed/predefined")),
+        "explicit_claim": fresh("author_time_guarantee", lambda i: S.loc[i, "convergence_stated"] in ("finite time", "fixed time", "predefined/prescribed")),
         "integral_label": fresh("author_ISM", lambda i: lab(i, "Integral (ISM)"))}
 # misclassification-corrected OR (non-differential, matrix method on the platform-pooled 2x2 table)
 a = (FT & EXP).sum(); b = (FT & ~EXP).sum(); c = (~FT & EXP).sum(); e = (~FT & ~EXP).sum()
@@ -170,6 +170,6 @@ for se_ in (1.0, 0.95, 0.9, 0.85, 0.8):
         grid.append(dict(Se=se_, Sp=sp_, OR=round(float(A1*E1/(B1*C1)), 3)))
 R["crude_OR"] = round(float(a*e/(b*c)), 3); R["misclassification_grid"] = grid
 out = sys.argv[5] if len(sys.argv) > 5 else None
-print(json.dumps(R, indent=1))
+print(json.dumps(R, indent=1, ensure_ascii=False))
 if out:
-    with open(out, "w") as fh: json.dump(R, fh, indent=1)
+    with open(out, "w", encoding="utf-8") as fh: json.dump(R, fh, indent=1, ensure_ascii=False)

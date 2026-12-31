@@ -17,8 +17,8 @@ PAT = {
  "discretization (original indicator)": r"discrete[\s-]*time|sampled[\s-]*data|digital implementation|implicit discreti|discretization",
  "sampling period or rate stated": r"sampling (?:period|time|rate|interval|frequenc)|sample (?:time|rate|period)|control (?:frequency|rate|period|cycle)|(?:update|loop) (?:rate|frequency)|\b\d+(?:\.\d+)?\s?k?Hz\b",
  "embedded or real-time hardware named": r"micro[\s-]*controller|\bDSP\b|\bFPGA\b|embedded|dSPACE|real[\s-]*time (?:implementation|hardware|controller|platform|target|system|experiment)|on-?board comput|STM32|Arduino|Raspberry|Pixhawk|\bPX4\b|xPC|Simulink Real-Time|\bROS\b",
- "implicit, semi-implicit or consistent discretization": r"implicit (?:euler|discreti|method|scheme)|semi[\s-]*implicit|consistent discreti|backward[\s-]*euler",
- "measurement noise": r"noise|measurement error",
+ "implicit, semi-implicit, or consistent discretization": r"implicit (?:euler|discreti|method|scheme)|semi[\s-]*implicit|consistent discreti|backward[\s-]*euler",
+ "noise or measurement error": r"noise|measurement error",
 }
 H = {k: np.array([bool(re.search(p, t, re.I)) for t in txt]) for k, p in PAT.items()}
 R = {"n": n, "n_experimental": int(EXP.sum()), "n_time_guarantee": int(FT.sum())}
@@ -45,11 +45,11 @@ ch = np.array([bool(re.search(r"chatter", t, re.I)) for t in txtk]); ct = m.chat
 per = [(2016, 2018), (2019, 2021), (2022, 2024), (2025, 2026)]
 R["chattering"] = dict(word_in_title_abstract_keywords=wilson(ch.sum(), n), count=int(ch.sum()),
     word_by_period={f"{lo}-{hi}": wilson(ch[(yr >= lo) & (yr <= hi)].sum(), ((yr >= lo) & (yr <= hi)).sum()) for lo, hi in per},
-    neither_word_nor_technique=wilson((ct == "not reported in abstract").sum(), n),
-    neither_by_period={f"{lo}-{hi}": wilson((ct == "not reported in abstract")[(yr >= lo) & (yr <= hi)].sum(), ((yr >= lo) & (yr <= hi)).sum()) for lo, hi in per},
+    neither_word_nor_technique=wilson((ct == "neither the word nor a technique").sum(), n),
+    neither_by_period={f"{lo}-{hi}": wilson((ct == "neither the word nor a technique")[(yr >= lo) & (yr <= hi)].sum(), ((yr >= lo) & (yr <= hi)).sum()) for lo, hi in per},
     technique={k: dict(count=int(ct.str.contains(p).sum()), share=wilson(ct.str.contains(p).sum(), n), experimental=wilson(EXP[ct.str.contains(p).values].sum(), ct.str.contains(p).sum()),
                        by_period={f"{lo}-{hi}": wilson(ct.str.contains(p)[(yr >= lo) & (yr <= hi)].sum(), ((yr >= lo) & (yr <= hi)).sum()) for lo, hi in per})
-               for k, p in [("higher-order", "higher order"), ("observer compensation", "observer compensation"), ("adaptive gain", "adaptive gain"), ("boundary layer", "boundary layer"), ("mentioned, no technique", "no explicit technique")]},
+               for k, p in [("Higher-order sliding mode (STA/HOSM)", "higher-order"), ("Observer compensation", "observer compensation"), ("Adaptive gain", "adaptive gain"), ("Boundary layer or continuous approximation", "boundary layer"), ("Chattering mentioned, no technique named", "no technique named")]},
     chatter_free_claim=wilson(np.array([bool(re.search(r"chattering[\s-]*free|chatter[\s-]*free|without chattering|eliminat\w+ (?:the )?chattering|no chattering", t, re.I)) for t in txtk]).sum(), n),
     parasitic_or_actuator_dynamics=wilson(np.array([bool(re.search(r"unmodel+ed dynamics|actuator dynamics|parasitic", t, re.I)) for t in txtk])[ch].sum(), ch.sum()))
 # stricter experimental indicator: wording such as "simulation experiments", "virtual prototype" or software-in-the-loop is not counted
@@ -74,11 +74,11 @@ DOM = {
  "Rehabilitation, exoskeletons, and prostheses": r"rehabilitat|exoskeleton|prosthe|orthos",
  "Wheeled and tracked mobile robots": r"wheeled mobile|differential[\s-]drive|mecanum|omni[\s-]*directional|skid[\s-]steer|tracked",
  "Payload transport and aerial manipulation": r"payload|slung|suspended load|aerial manipulat|cable[\s-]suspended",
- "Marine path following, positioning, and docking": r"path[\s-]following|dynamic positioning|berthing|docking",
+ "Marine path-following, positioning, and docking": r"path[\s-]following|dynamic positioning|berthing|docking",
  "Parallel and Stewart-type mechanisms": r"delta robot|parallel (?:robot|manipulator|mechanism)|Stewart",
  "Flexible-joint and series-elastic arms": r"flexible[\s-]*(?:joint|link)|series elastic",
  "Surgery and medical intervention": r"surg|needle|catheter|endoscop|intravitreal|tissue",
- "Human-robot interaction and collaboration": r"human[\s-]*robot|cobot|collaborative robot|physical interaction",
+ "Human–robot interaction and collaboration": r"human[\s-]*robot|cobot|collaborative robot|physical interaction",
  "Pneumatic actuation (including artificial muscles)": r"pneumatic",
  "Inspection and maintenance": r"inspection|maintenance|pipeline|power[\s-]*line",
  "Manufacturing (welding, machining, grinding, assembly)": r"weld|machining|milling|grinding|polishing|assembly|deburr|pick[\s-]and[\s-]place|spray",
@@ -94,4 +94,4 @@ for k, p in DOM.items():
     R["domains"][k] = dict(n=int(h.sum()), share=round(100*h.mean(), 1), experimental=wilson(EXP[h].sum(), h.sum()), n_exp=int(EXP[h].sum()),
                            time_guarantee=round(100*FT[h].mean(), 1))
 print(json.dumps(R, indent=1, ensure_ascii=False))
-if len(sys.argv) > 3: json.dump(R, open(sys.argv[3], "w"), indent=1, ensure_ascii=False)
+if len(sys.argv) > 3: json.dump(R, open(sys.argv[3], "w", encoding="utf-8"), indent=1, ensure_ascii=False)

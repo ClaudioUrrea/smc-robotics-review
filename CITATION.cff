@@ -10,7 +10,21 @@ authors:
     post-code: "9170020"
     country: "CL"
     orcid: "https://orcid.org/0000-0001-7197-8928"
-version: "1.1"
+version: "1.2"
 license: MIT
 doi: 10.6084/m9.figshare.34989193
 repository-code: "https://github.com/ClaudioUrrea/smc-robotics-review"
+preferred-citation:
+  type: article
+  title: "Sliding Mode Control in Robotics: A Fifty-Year Review and Tutorial Since Utkin"
+  authors:
+    - family-names: Urrea
+      given-names: Claudio
+      affiliation: "Department of Electrical Engineering, Faculty of Engineering, University of Santiago of Chile"
+      orcid: "https://orcid.org/0000-0001-7197-8928"
+  journal: "Mathematics"
+  year: "2027"
+  volume: "15"
+  issue: "1"
+  start: "123"
+  doi: "10.3390/math0004753140"
